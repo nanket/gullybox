@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#07121e" />
+    <!-- From the home screen of a phone it fills the whole screen. -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Gully Box" />
+    <!-- For the friends, not for search engines. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Gully Box — Box Cricket</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d9ff35'/%3E%3Cpath d='M5 25Q20 23 23 3' stroke='%23121b27' fill='none' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-CWzY6L4-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C-QNmQ3j.css">
+  </head>
+  <body data-mode="loading">
+    <canvas id="pitch" aria-label="Box cricket ground"></canvas>
+
+    <div id="loading">
+      <b class="logo">GULLY<i>BOX</i></b>
+      <!-- Written out, not made by a script: on a slow line their faces have to be here before the big files begin. The order is that of anim/people.js. -->
+      <div id="arrivals">
+        <img src="./faces/sidhesh.webp?v=2612250011" alt="" />
+        <img src="./faces/nitin.webp?v=2612250011" alt="" />
+        <img src="./faces/sreeraj.webp?v=2612250011" alt="" />
+        <img src="./faces/dixon.webp?v=2612250011" alt="" />
+        <img src="./faces/sumit.webp?v=2612250011" alt="" />
+        <img src="./faces/vishal.webp?v=2612250011" alt="" />
+        <img src="./faces/rahul.webp?v=2612250011" alt="" />
+        <img src="./faces/shrikant.webp?v=2612250011" alt="" />
+        <img src="./faces/rohan.webp?v=2612250011" alt="" />
+        <img src="./faces/akash.webp?v=2612250011" alt="" />
+        <img src="./faces/akshay.webp?v=2612250011" alt="" />
+      </div>
+      <i id="loadBar"></i>
+      <span id="loadText">Rolling out the turf</span>
+    </div>
+
+    <section id="scoreboard" aria-live="off">
+      <div class="main">
+        <span id="team"></span>
+        <strong><b id="runs">0</b>/<b id="outs">0</b></strong>
+        <span class="ov"><b id="overs">0.0</b>/<span id="ofOvers">2</span></span>
+      </div>
+      <div class="chase">
+        <div id="need"></div>
+        <div id="dots"></div>
+      </div>
+      <div id="players">
+        <div id="onStrike"></div>
+        <div id="offStrike"></div>
+      </div>
+      <div class="bowler"><span id="bowlerName"></span><small id="pace"></small></div>
+    </section>
+
+    <canvas id="radar" aria-hidden="true"></canvas>
+    <div id="news" hidden aria-live="polite"></div>
+
+    <div id="call" hidden aria-live="polite"><strong></strong><span></span></div>
+    <div id="grade" hidden></div>
+    <div id="now" hidden>Now</div>
+    <div id="hint"></div>
+
+    <div id="batBox">
+      <button id="softBtn" aria-label="Soft hands">Soft</button>
+      <button id="loftBtn" aria-label="Hit in the air">Loft</button>
+      <button id="hitBtn" class="cue" aria-label="Hit along the ground">Hit</button>
+    </div>
+    <div id="runBox" hidden>
+      <button id="backBtn" aria-label="Send back">Back<kbd>↓</kbd></button>
+      <button id="runBtn"><span>+1 run<kbd>Space</kbd></span><small id="runHint"></small></button>
+    </div>
+    <div id="planBox">
+      <div id="types" role="group" aria-label="Delivery"></div>
+      <button id="bowlBtn" class="primary cue"><span class="plan">Run up</span><span class="runup">Release</span><span class="field" id="catchWord">Catch</span><kbd>Space</kbd></button>
+    </div>
+    <button id="skipBtn" class="secondary">Skip<kbd>Space</kbd></button>
+
+    <section id="home">
+      <h1 class="logo">GULLY<i>BOX</i></h1>
+      <div class="dock">
+        <div id="picker">
+          <button id="prev" aria-label="Previous friend"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <img id="openerFace" alt="" />
+          <div><small id="lead"><span>Opener</span><i id="skill"></i></small><b id="opener"></b></div>
+          <button id="next" aria-label="Next friend"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+        </div>
+        <div class="modes">
+          <div class="chaseBox">
+            <button id="chaseBtn" class="primary"><span id="chaseName">Quick chase</span><small id="chaseNote">12 balls, one target</small></button>
+            <button id="fresh" class="secondary" hidden>Start over</button>
+          </div>
+          <button id="matchBtn" class="secondary">Full match<small>Bat, then bowl</small></button>
+        </div>
+        <nav>
+          <button id="teams"><small>Teams</small><span id="teamLabel">Quick play</span></button>
+          <button id="venue"><small>Venue</small><span id="venueLabel">Night Box</span></button>
+          <button id="help"><small>Help</small><span>How to play</span></button>
+        </nav>
+      </div>
+    </section>
+    <nav id="corner">
+      <button id="sound" aria-label="Sound on or off"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" /><path id="waves" d="M16 9q3 3 0 6M19 6q6 6 0 12" /></svg></button>
+      <button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="3.6" d="M8 5v14M16 5v14" /></svg></button>
+    </nav>
+
+    <div id="overlay" hidden>
+      <section role="dialog" aria-modal="true" aria-labelledby="title">
+        <header>
+          <small id="eyebrow"></small>
+          <h2 id="title"></h2>
+          <p id="subtitle"></p>
+        </header>
+        <div id="details"></div>
+        <div id="buttons"></div>
+      </section>
+    </div>
+
+    <dialog id="squad" aria-labelledby="pickTitle">
+      <form method="dialog">
+        <header><h2 id="pickTitle">Teams</h2></header>
+        <div class="body">
+          <div id="presets" role="group" aria-label="Team"></div>
+          <p id="quickInfo">Pick any friend to open. The others take turns to bat, bowl and field.</p>
+          <div id="teamEditor">
+            <label>Team name<input id="clubName" maxlength="18" autocomplete="off" spellcheck="false" /></label>
+            <div class="squads"></div>
+          </div>
+        </div>
+        <footer><button class="primary" value="apply">Done</button></footer>
+        <button class="secondary close" value="cancel" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </form>
+    </dialog>
+    <dialog id="matchSetup" aria-labelledby="matchTitle">
+      <form method="dialog">
+        <header><h2 id="matchTitle">Full match</h2><p>Five a side, 2 overs each, 3 wickets</p></header>
+        <div class="body">
+          <div class="sides">
+            <div><b id="us"></b><div id="ourXI" class="faces"></div></div>
+            <i>v</i>
+            <div><b id="them"></b><div id="theirXI" class="faces"></div></div>
+            <p id="subNote"></p>
+          </div>
+          <div class="yours">
+            <div class="pair">
+              <label class="pick">You bowl over 1<select id="firstBowler"></select></label>
+              <label class="pick">You bowl over 2<select id="secondBowler"></select></label>
+            </div>
+            <label class="duel"><input type="checkbox" id="duel" /><span><b>Two players</b>One bats, one bowls, then swap</span></label>
+          </div>
+        </div>
+        <footer>
+          <button class="primary" value="bat">Bat first</button>
+          <button class="primary" value="bowl">Bowl first</button>
+        </footer>
+        <button class="secondary close" value="cancel" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </form>
+    </dialog>
+  </body>
+</html>
