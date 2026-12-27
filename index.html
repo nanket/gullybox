@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-  <head><meta name="version" content="2612271548">
+  <head><meta name="version" content="2612272001">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="theme-color" content="#17130f" />
@@ -82,8 +82,8 @@
         })
       })()
     </script>
-    <script type="module" crossorigin src="./assets/index-D4dYfXJs.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BS5WT37x.css">
+    <script type="module" crossorigin src="./assets/index-BHE2Oe04.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bwuo4805.css">
   </head>
   <body data-mode="loading">
     <!-- The logo, drawn by tools/brand/logo.mjs. Use: <svg class="logo" viewBox="0 0 351 211"><use href="#logo" /></svg> -->
@@ -99,23 +99,28 @@
       <button id="sentGo" class="go"><span class="big"></span><small>Same ground,<br />same luck</small></button>
       <!-- Written out, not made by a script: on a slow line their faces have to be here before the big files begin. The order is that of MATES in sim/roster.js. -->
       <div id="arrivals">
-        <img src="./faces/sidhesh.webp?v=2612271548" alt="" />
-        <img src="./faces/nitin.webp?v=2612271548" alt="" />
-        <img src="./faces/sreeraj.webp?v=2612271548" alt="" />
-        <img src="./faces/dixon.webp?v=2612271548" alt="" />
-        <img src="./faces/sumit.webp?v=2612271548" alt="" />
-        <img src="./faces/vishal.webp?v=2612271548" alt="" />
-        <img src="./faces/rahul.webp?v=2612271548" alt="" />
-        <img src="./faces/shrikant.webp?v=2612271548" alt="" />
-        <img src="./faces/rohan.webp?v=2612271548" alt="" />
-        <img src="./faces/akash.webp?v=2612271548" alt="" />
-        <img src="./faces/akshay.webp?v=2612271548" alt="" />
-        <img src="./faces/aniket.webp?v=2612271548" alt="" />
-        <img src="./faces/nikhil.webp?v=2612271548" alt="" />
-        <img src="./faces/ashish.webp?v=2612271548" alt="" />
-        <img src="./faces/prathamesh.webp?v=2612271548" alt="" />
-        <img src="./faces/prashant.webp?v=2612271548" alt="" />
-        <img src="./faces/pratik.webp?v=2612271548" alt="" />
+        <img src="./faces/sidhesh.webp?v=2612272001" alt="" />
+        <img src="./faces/nitin.webp?v=2612272001" alt="" />
+        <img src="./faces/sreeraj.webp?v=2612272001" alt="" />
+        <img src="./faces/dixon.webp?v=2612272001" alt="" />
+        <img src="./faces/sumit.webp?v=2612272001" alt="" />
+        <img src="./faces/vishal.webp?v=2612272001" alt="" />
+        <img src="./faces/rahul.webp?v=2612272001" alt="" />
+        <img src="./faces/shrikant.webp?v=2612272001" alt="" />
+        <img src="./faces/rohan.webp?v=2612272001" alt="" />
+        <img src="./faces/akash.webp?v=2612272001" alt="" />
+        <img src="./faces/akshay.webp?v=2612272001" alt="" />
+        <img src="./faces/aniket.webp?v=2612272001" alt="" />
+        <img src="./faces/nikhil.webp?v=2612272001" alt="" />
+        <img src="./faces/ashish.webp?v=2612272001" alt="" />
+        <img src="./faces/prathamesh.webp?v=2612272001" alt="" />
+        <img src="./faces/prashant.webp?v=2612272001" alt="" />
+        <img src="./faces/pratik.webp?v=2612272001" alt="" />
+        <img src="./faces/ratnesh.webp?v=2612272001" alt="" />
+        <img src="./faces/vivek.webp?v=2612272001" alt="" />
+        <img src="./faces/sanket.webp?v=2612272001" alt="" />
+        <img src="./faces/amol.webp?v=2612272001" alt="" />
+        <img src="./faces/sagar.webp?v=2612272001" alt="" />
       </div>
       <i id="loadBar"></i>
       <span id="loadText">Calling everybody down</span>
@@ -165,6 +170,8 @@
     </div>
     <!-- What just happened: [number] [who, how] [one word]. -->
     <div id="call" hidden aria-live="polite"><i></i><div><b class="big"></b><p><span class="big"></span><small></small></p><strong class="big"></strong></div></div>
+    <!-- Who comes in and who bowls the next over, view/choose.js. -->
+    <section id="choice" role="group" hidden></section>
     <!-- Bowling, view/plan.js: the kind of ball, which side he runs in from, and one blue button that follows the ball. -->
     <div id="pin" hidden><b class="big"></b><span></span></div>
     <div id="thumbHint" hidden><svg viewBox="0 0 64 84"><path d="M13 86V31a19 19 0 0 1 38 0V86" /><path d="M22 34v-6a10 10 0 0 1 20 0v6q-10 5-20 0" /></svg><span>Drag anywhere here</span></div>
@@ -247,9 +254,12 @@
       <form method="dialog">
         <header><h2 id="matchTitle" class="big">Full match</h2><button value="cancel" aria-label="Close"><svg class="line" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" /></svg></button></header>
         <div class="body">
-          <button type="button" id="matchVenue" class="place"><img alt="" /><span class="big"></span><small>Five a side, 2 overs</small><svg class="line" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+          <div class="what">
+            <button type="button" id="matchVenue" class="place"><img alt="" /><span class="big"></span><small id="matchLength"></small><svg class="line" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+            <div id="matchOvers" class="overs" role="group" aria-label="Overs"></div>
+          </div>
           <div class="squads">
-            <div class="side"><h3><button type="button" id="ourSide" class="team"><i class="flag big"></i><b id="us" class="big"></b><svg class="line" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg></button><small>Tap a job, then a friend</small></h3><div id="jobs" role="group" aria-label="Who bowls and keeps"></div><div id="ourXI" class="row"></div></div>
+            <div class="side lineup"><h3><button type="button" id="ourSide" class="team"><i class="flag big"></i><b id="us" class="big"></b><svg class="line" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg></button><small id="orderNote" aria-live="polite"></small></h3><div id="ourXI" class="row" role="group" aria-label="Batting order"></div><div id="jobs" class="jobs" role="group" aria-label="Who bowls and keeps"></div></div>
             <div class="side"><h3><button type="button" id="theirSide" class="team"><i class="flag big"></i><b id="them" class="big"></b><svg class="line" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg></button><small id="subNote"></small></h3><div id="theirXI" class="row"></div></div>
           </div>
         </div>
