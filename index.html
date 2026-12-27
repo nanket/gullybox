@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-  <head><meta name="version" content="2612251730">
+  <head><meta name="version" content="2612271548">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="theme-color" content="#17130f" />
@@ -34,6 +34,7 @@
       #loading { position: fixed; inset: 0; z-index: 9; display: grid; align-content: center; justify-items: center; gap: 20px; background: #17130f; color: #dccbaa; font: 600 16px/1 Anek, sans-serif }
       #loading .logo { width: min(210px, 34vh); height: auto; color: #efe3cb; --ball: #c92716 }
       #arrivals { display: grid; grid-template-columns: repeat(6, min(52px, 13vw)); gap: 6px }
+      @media (min-aspect-ratio: 1/1) { #arrivals { grid-template-columns: repeat(9, min(52px, 9vw)) } #loadBar { width: calc(9 * min(52px, 9vw) + 48px) !important } }
       #arrivals img { width: 100%; aspect-ratio: 1; border-radius: 4px; background: #26211b; opacity: 0.75 }
       #loadBar { width: calc(6 * min(52px, 13vw) + 30px); height: 6px; background: #26211b; border-radius: 3px; overflow: hidden }
       #loadText { padding: 0 20px; line-height: 1.3; text-align: center }
@@ -81,8 +82,8 @@
         })
       })()
     </script>
-    <script type="module" crossorigin src="./assets/index-BY58Hbb8.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DEUBE14b.css">
+    <script type="module" crossorigin src="./assets/index-D4dYfXJs.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BS5WT37x.css">
   </head>
   <body data-mode="loading">
     <!-- The logo, drawn by tools/brand/logo.mjs. Use: <svg class="logo" viewBox="0 0 351 211"><use href="#logo" /></svg> -->
@@ -96,20 +97,25 @@
       <!-- Only when a friend has sent a chase: view/arrive.js -->
       <div id="sent"><img alt="" /><p class="big"></p></div>
       <button id="sentGo" class="go"><span class="big"></span><small>Same ground,<br />same luck</small></button>
-      <!-- Written out, not made by a script: on a slow line their faces have to be here before the big files begin. The order is that of sim/roster.js. -->
+      <!-- Written out, not made by a script: on a slow line their faces have to be here before the big files begin. The order is that of MATES in sim/roster.js. -->
       <div id="arrivals">
-        <img src="./faces/sidhesh.webp?v=2612251730" alt="" />
-        <img src="./faces/nitin.webp?v=2612251730" alt="" />
-        <img src="./faces/sreeraj.webp?v=2612251730" alt="" />
-        <img src="./faces/dixon.webp?v=2612251730" alt="" />
-        <img src="./faces/sumit.webp?v=2612251730" alt="" />
-        <img src="./faces/vishal.webp?v=2612251730" alt="" />
-        <img src="./faces/rahul.webp?v=2612251730" alt="" />
-        <img src="./faces/shrikant.webp?v=2612251730" alt="" />
-        <img src="./faces/rohan.webp?v=2612251730" alt="" />
-        <img src="./faces/akash.webp?v=2612251730" alt="" />
-        <img src="./faces/akshay.webp?v=2612251730" alt="" />
-        <img src="./faces/aniket.webp?v=2612251730" alt="" />
+        <img src="./faces/sidhesh.webp?v=2612271548" alt="" />
+        <img src="./faces/nitin.webp?v=2612271548" alt="" />
+        <img src="./faces/sreeraj.webp?v=2612271548" alt="" />
+        <img src="./faces/dixon.webp?v=2612271548" alt="" />
+        <img src="./faces/sumit.webp?v=2612271548" alt="" />
+        <img src="./faces/vishal.webp?v=2612271548" alt="" />
+        <img src="./faces/rahul.webp?v=2612271548" alt="" />
+        <img src="./faces/shrikant.webp?v=2612271548" alt="" />
+        <img src="./faces/rohan.webp?v=2612271548" alt="" />
+        <img src="./faces/akash.webp?v=2612271548" alt="" />
+        <img src="./faces/akshay.webp?v=2612271548" alt="" />
+        <img src="./faces/aniket.webp?v=2612271548" alt="" />
+        <img src="./faces/nikhil.webp?v=2612271548" alt="" />
+        <img src="./faces/ashish.webp?v=2612271548" alt="" />
+        <img src="./faces/prathamesh.webp?v=2612271548" alt="" />
+        <img src="./faces/prashant.webp?v=2612271548" alt="" />
+        <img src="./faces/pratik.webp?v=2612271548" alt="" />
       </div>
       <i id="loadBar"></i>
       <span id="loadText">Calling everybody down</span>
@@ -133,8 +139,12 @@
       <div id="news" hidden aria-live="polite"></div>
     </div>
     <div id="now" class="big" hidden>Now</div>
-    <!-- A thumb that drags from side to side, for somebody's first balls. -->
-    <svg id="swipe" viewBox="0 0 96 56" hidden><path d="M2 28 18 14v9h60v-9l16 14-16 14v-9H18v9z" /><path class="thumb" d="M35 56V26a13 13 0 0 1 26 0v30zM41 25a7 7 0 0 1 14 0" /></svg>
+    <!-- When to tap: view/timing.js. Amber, green, needle. -->
+    <div id="timing" hidden aria-hidden="true"><i class="good"></i><i class="best"></i><i class="needle"></i><span>Early</span><span>Late</span></div>
+    <!-- Where to: the field from above, view/stick.js puts the fielders on it. -->
+    <div id="stick" role="slider" aria-label="Aim" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+      <svg viewBox="-50 -50 100 100"><circle class="inner" r="26" /><path class="strip" d="M-3.2 1V-30H3.2V1Z" /><g></g><g class="pointer"><path class="beam" d="M0 0-11-49A50 50 0 0 1 11-49Z" /><circle class="knob" cy="-31" r="11" /><path class="tip" d="M0-38 5-29H-5Z" /></g></svg>
+    </div>
 
     <div id="pad">
       <button data-way="-1" aria-label="Move left"><svg viewBox="0 0 30 30"><path d="M15 3v8h12v8H15v8L2 15z" /></svg><kbd data-key="KeyA">A</kbd></button>
@@ -144,17 +154,10 @@
     </div>
     <div id="aimKeys" class="big"><kbd data-key="ArrowLeft">←</kbd><kbd data-key="ArrowRight">→</kbd>Aim</div>
     <div id="batBox">
-      <button id="softBtn" class="big" aria-label="Soft hands"><kbd data-key="ArrowDown">↓</kbd>Soft</button>
-      <button id="loftBtn" class="big" aria-label="Hit in the air"><kbd data-key="ArrowUp">↑</kbd>Loft</button>
-      <button id="hitBtn" class="big cue" aria-label="Hit along the ground">
-        <svg viewBox="0 0 100 100"><g transform="rotate(28 50 50)"><path d="M50 0V100" /><path d="M41 4V96M59 4V96" stroke-width="5" stroke-dasharray="4.5 5" /></g></svg>
-        <kbd data-key="Space">Space</kbd><span>Hit</span>
-      </button>
-      <button id="trickBtn" class="big" aria-label="Trick shot">
-        <svg class="josh" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45.5" /><circle id="josh" cx="50" cy="50" r="45.5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 50 50)" /></svg>
-        <svg class="star" viewBox="0 0 100 100"><path d="M50.0 1.5 L58.9 11.0 L71.0 6.3 L74.9 18.7 L87.9 19.8 L86.0 32.6 L97.3 39.2 L90.0 50.0 L97.3 60.8 L86.0 67.4 L87.9 80.2 L74.9 81.3 L71.0 93.7 L58.9 89.0 L50.0 98.5 L41.1 89.0 L29.0 93.7 L25.1 81.3 L12.1 80.2 L14.0 67.4 L2.7 60.8 L10.0 50.0 L2.7 39.2 L14.0 32.6 L12.1 19.8 L25.1 18.7 L29.0 6.3 L41.1 11.0Z" /></svg>
-        <span id="trick"></span><kbd data-key="KeyT">T</kbd>
-      </button>
+      <button id="softBtn" class="big" aria-label="Defend, soft hands"><svg viewBox="0 0 24 24"><path d="M12 2.5 20 5.5V12c0 5-3.4 8.200-8 9.700C7.400 20.200 4 17 4 12V5.500Z" /></svg><kbd data-key="ArrowDown">↓</kbd><span>Defend</span></button>
+      <button id="loftBtn" class="big" aria-label="Hit in the air"><svg viewBox="0 0 24 24"><path class="line" d="M3 21C4 11 9 5 17 5" /><path d="M14.500 .5 22.500 5 14.500 9.500Z" /></svg><kbd data-key="ArrowUp">↑</kbd><span>Loft</span></button>
+      <button id="hitBtn" class="big cue" aria-label="Hit along the ground"><svg viewBox="0 0 24 24"><path class="line" d="M2 12H16" /><path d="M14 6 23 12 14 18Z" /></svg><kbd data-key="Space">Space</kbd><span>Hit</span></button>
+      <button id="trickBtn" class="big" aria-label="Trick shot"><i id="josh"></i><b>x2</b><small>Trick</small><span id="trick"></span><kbd data-key="KeyT">T</kbd></button>
     </div>
     <div id="runBox">
       <button id="backBtn" class="big off" aria-label="Send back"><kbd data-key="ArrowDown">↓</kbd>Back</button>
@@ -162,7 +165,7 @@
     </div>
     <!-- What just happened: [number] [who, how] [one word]. -->
     <div id="call" hidden aria-live="polite"><i></i><div><b class="big"></b><p><span class="big"></span><small></small></p><strong class="big"></strong></div></div>
-    <!-- Bowling, view/plan.js: the kind of ball, which side he runs in from, and one red button that follows the ball. -->
+    <!-- Bowling, view/plan.js: the kind of ball, which side he runs in from, and one blue button that follows the ball. -->
     <div id="pin" hidden><b class="big"></b><span></span></div>
     <div id="thumbHint" hidden><svg viewBox="0 0 64 84"><path d="M13 86V31a19 19 0 0 1 38 0V86" /><path d="M22 34v-6a10 10 0 0 1 20 0v6q-10 5-20 0" /></svg><span>Drag anywhere here</span></div>
     <div id="planBox">
@@ -185,7 +188,7 @@
         <button id="notice" hidden aria-live="polite"></button>
         <div id="picker">
           <button id="prev" aria-label="Friend before"><svg class="line" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
-          <div aria-live="polite"><b id="opener" class="big"></b><b id="skill" class="big"></b><small id="lead">Opens the batting</small></div>
+          <button id="who" aria-live="polite" aria-haspopup="dialog"><b id="opener" class="big"></b><b id="skill" class="big"></b><small id="lead"><span></span><svg class="line" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg></small></button>
           <button id="next" aria-label="Next friend"><svg class="line" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
         </div>
         <div id="faces" role="group" aria-label="Who opens the batting"></div>
@@ -233,14 +236,21 @@
         <footer><button class="go" value="apply"><span class="big">Done</span></button></footer>
       </form>
     </dialog>
+    <dialog id="pickSide" aria-labelledby="sideTitle">
+      <form method="dialog">
+        <header><h2 id="sideTitle" class="big"></h2><button value="cancel" aria-label="Close"><svg class="line" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" /></svg></button></header>
+        <div class="body"></div>
+        <footer><button type="button" id="teams" class="alt"><span class="big">Make your own side</span></button></footer>
+      </form>
+    </dialog>
     <dialog id="matchSetup" aria-labelledby="matchTitle">
       <form method="dialog">
         <header><h2 id="matchTitle" class="big">Full match</h2><button value="cancel" aria-label="Close"><svg class="line" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" /></svg></button></header>
         <div class="body">
           <button type="button" id="matchVenue" class="place"><img alt="" /><span class="big"></span><small>Five a side, 2 overs</small><svg class="line" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
           <div class="squads">
-            <div class="side"><h3><b id="us" class="big"></b><small>Tap a job, then a friend</small></h3><div id="jobs" role="group" aria-label="Who bowls and keeps"></div><div id="ourXI" class="row"></div></div>
-            <div class="side"><h3><b id="them" class="big"></b><small id="subNote"></small></h3><div id="theirXI" class="row"></div><button type="button" id="teams" class="alt"><span class="big">Change the sides</span></button></div>
+            <div class="side"><h3><button type="button" id="ourSide" class="team"><i class="flag big"></i><b id="us" class="big"></b><svg class="line" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg></button><small>Tap a job, then a friend</small></h3><div id="jobs" role="group" aria-label="Who bowls and keeps"></div><div id="ourXI" class="row"></div></div>
+            <div class="side"><h3><button type="button" id="theirSide" class="team"><i class="flag big"></i><b id="them" class="big"></b><svg class="line" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg></button><small id="subNote"></small></h3><div id="theirXI" class="row"></div></div>
           </div>
         </div>
         <footer>
